@@ -1,0 +1,48 @@
+<!--templates/owner_ui/expenses.html-->
+{% extends 'owner_ui/base.html' %}
+{% load static %}
+{% block content %}
+{{ data|json_script:"cafe-data" }}
+<script src="{% static 'js/cafe-api.js' %}"></script>
+<script src="{% static 'js/expenses.js' %}" defer></script>
+<main id="main" style="padding-top: 6rem">
+    <section id="contact" class="exp" aria-labelledby="contact-title">
+        <div class="mnu__head">
+            <h2 id="contact-title" class="m-text-3">Other expenses</h2>
+            <span class="chapter m-text-8"><span class="chapter__num">05</span><span class="chapter__label">( Other expenses )</span></span>
+        </div>
+
+        <p class="exp__summary" id="exp-summary"></p>
+        <button type="button" id="exp-add" class="cbm-btn cbm-add">+ Add expense</button>
+
+        <div class="cbm__scroll">
+            <table class="cbm__table">
+                <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Quantity</th>
+                    <th>Price per item</th>
+                    <th>Total</th>
+                    <th>Bought from</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="exp-rows"></tbody>
+            </table>
+        </div>
+
+        <div id="exp-pop" class="cbm-pop" popover aria-labelledby="exp-title">
+            <div class="cbm-pop__head">
+                <h3 id="exp-title"></h3>
+                <button type="button" class="cbm-pop__close" popovertarget="exp-pop"
+                        popovertargetaction="hide" aria-label="Close">×
+                </button>
+            </div>
+            <div id="exp-body"></div>
+        </div>
+    </section>
+</main>
+{% endblock %}

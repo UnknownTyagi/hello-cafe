@@ -1,0 +1,8 @@
+{% extends 'customer_ui/base.html' %}
+{% load static %}
+{% block content %}
+<main id="main" class="page">
+    {% include "customer_ui/_billing.html" %}
+</main>
+<script src="{% static 'js/quick-order.js' %}" defer></script>
+{% endblock %}

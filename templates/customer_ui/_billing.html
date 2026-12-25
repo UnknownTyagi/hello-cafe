@@ -1,0 +1,213 @@
+{% load static %}
+<section id="contact" data-8b-section="contact" aria-labelledby="contact-title">
+    <span class="chapter m-text-8"><span class="chapter__num">05</span><span
+            class="chapter__label">( Billing )</span></span>
+    <h2 id="contact-title" class="contact__title m-text-2">
+        <span class="contact__line contact__line--b">- - - - - - - -</span>
+        <span class="contact__line contact__line--a">Billing</span>
+        <span class="contact__line contact__line--b">- - - - - - - -</span>
+    </h2>
+    <div class="contact__grid l-grid">
+        <div class="contact__info">
+            <figure class="contact__media" data-8b-motion="frame">
+                <video class="contact__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="{% static 'video/login.mp4' %}" type="video/mp4">
+                </video>
+            </figure>
+        </div>
+        <form id="cafe-billing-form" class="contact__form" action="{% url 'customer_billing' %}"
+              data-menu="{% url 'customer_menu' %}" method="post">
+            {% csrf_token %}
+            <span class="contact__sheet" aria-hidden="true"></span>
+            <div class="m-dim contact__width" data-8b-motion="measure" data-8b-enter="86%" aria-hidden="true">
+                <span class="m-dim__line"></span><span class="m-dim__label">Freshly brewed</span>
+            </div>
+            <div class="m-dim-2 contact__height" data-8b-motion="measure" data-8b-enter="86%" aria-hidden="true">
+                <span class="m-dim-2__line"></span><span class="m-dim-2__label">GST included</span>
+            </div>
+
+            <div class="contact__pair">
+                <label class="m-field">
+                    <span class="m-field__label">Customer name</span>
+                    <input class="m-field__input" name="name" type="text" autocomplete="name" placeholder="Your name"
+                           required>
+                </label>
+                <label class="m-field">
+                    <span class="m-field__label">Phone</span>
+                    <input class="m-field__input" name="phone" type="tel" autocomplete="tel"
+                           placeholder="+91 00000 00000">
+                </label>
+            </div>
+
+            <div class="contact__pair">
+                <label class="m-field">
+                    <span class="m-field__label">Menu item</span>
+                    <select id="bill-item-select" class="m-field__input" name="menu_item">
+                        {% for m in menu %}
+                        <option value="{{ m.name }}" data-price="{{ m.price|stringformat:'s' }}"
+                                data-gst="{{ m.gst_rate|stringformat:'s' }}">{{ m.name }} — ₹{{ m.price }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label class="m-field">
+                    <span class="m-field__label">Qty</span>
+                    <input id="bill-qty-input" class="m-field__input" name="qty" type="number" min="1" value="1">
+                </label>
+            </div>
+
+            <div class="bill__actions">
+                <button id="add-bill-item-btn" class="m-btn" type="button">
+                    <span class="m-btn__label">Add to bill</span>
+                </button>
+                <button id="clear-bill-btn" class="m-btn-2 bill__clear" type="button">
+                    <span class="m-btn-2__label">Clear bill</span>
+                </button>
+            </div>
+
+            <!-- Live bill (receipt) -->
+            <div id="bill-box" class="bill">
+                <div class="bill__head">
+                    <h3 class="m-text-7">Bill summary</h3>
+                    <span id="bill-count" class="m-text-8">0 items</span>
+                </div>
+
+                <div id="bill-items" class="bill__items">
+                    <p class="bill__empty m-text-8">No items added yet.</p>
+                </div>
+
+                <dl class="bill__totals">
+                    <div class="bill__line">
+                        <dt>Subtotal</dt>
+                        <dd id="bill-subtotal">₹0.00</dd>
+                    </div>
+                    <div class="bill__line">
+                        <dt>Total GST</dt>
+                        <dd id="bill-gst-total">₹0.00</dd>
+                    </div>
+                    <div class="bill__line bill__grand">
+                        <dt>Grand total</dt>
+                        <dd id="bill-grand-total">₹0.00</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- Hidden payload sent to Django on submit -->
+            <input type="hidden" name="bill_json" id="bill-json-input">
+
+            <div class="contact__send">
+                <button class="m-btn bill__confirm" type="submit">
+                    <span class="m-btn__label">Confirm order</span>
+                </button>
+                <p class="contact__status m-text" role="status" aria-live="polite">{% for message in messages %}{% if message.extra_tags != 'rate' %}{{ message }} {% endif %}{% endfor %}</p>
+            </div>
+
+            <template id="bill-empty-msg">Order confirmed with your bill items.</template>
+            <template id="bill-error-msg">Add at least one item to the bill first.</template>
+        </form>
+    </div>
+</section>
+<script>
+    (() => {
+        const selectEl = document.getElementById("bill-item-select");
+        const qtyEl = document.getElementById("bill-qty-input");
+        const addBtn = document.getElementById("add-bill-item-btn");
+        const clearBtn = document.getElementById("clear-bill-btn");
+        const itemsEl = document.getElementById("bill-items");
+        const countEl = document.getElementById("bill-count");
+        const subtotalEl = document.getElementById("bill-subtotal");
+        const gstTotalEl = document.getElementById("bill-gst-total");
+        const grandTotalEl = document.getElementById("bill-grand-total");
+        const jsonInputEl = document.getElementById("bill-json-input");
+        const formEl = document.getElementById("cafe-billing-form");
+        const statusEl = formEl.querySelector(".contact__status");
+
+        const cartKey = "cafe-bill-{{ user.pk }}";   // keeps the items between pages
+        const bill = JSON.parse(sessionStorage.getItem(cartKey) || "[]"); // { name, unitPrice, gstRate, qty }
+        const fmt = (n) => `₹${n.toFixed(2)}`;
+
+        function renderBill() {
+            sessionStorage.setItem(cartKey, JSON.stringify(bill));
+            if (!bill.length) {
+                itemsEl.innerHTML = `<p class="bill__empty m-text-8">No items added yet.</p>`;
+                countEl.textContent = "0 items";
+                subtotalEl.textContent = "₹0.00";
+                gstTotalEl.textContent = "₹0.00";
+                grandTotalEl.textContent = "₹0.00";
+                jsonInputEl.value = "[]";
+                return;
+            }
+
+            let subtotal = 0;
+            let gstTotal = 0;
+            let count = 0;
+
+            itemsEl.innerHTML = bill.map((row, idx) => {
+                const lineBase = row.unitPrice * row.qty;
+                const lineGst = lineBase * (row.gstRate / 100);
+                const lineTotal = lineBase + lineGst;
+
+                subtotal += lineBase;
+                gstTotal += lineGst;
+                count += row.qty;
+
+                return `
+            <div class="bill__row">
+              <div class="bill__main">
+                <p class="bill__name">${row.name} <span class="bill__qty">× ${row.qty}</span></p>
+                <p class="bill__meta">${fmt(row.unitPrice)} each · GST ${row.gstRate}% ${fmt(lineGst)}</p>
+              </div>
+              <div class="bill__side">
+                <strong>${fmt(lineTotal)}</strong>
+                <button type="button" data-remove="${idx}" class="bill__remove">Remove</button>
+              </div>
+            </div>`;
+            }).join("");
+
+            countEl.textContent = count + (count === 1 ? " item" : " items");
+            subtotalEl.textContent = fmt(subtotal);
+            gstTotalEl.textContent = fmt(gstTotal);
+            grandTotalEl.textContent = fmt(subtotal + gstTotal);
+            jsonInputEl.value = JSON.stringify(bill);
+        }
+
+        addBtn.addEventListener("click", () => {
+            const opt = selectEl.options[selectEl.selectedIndex];
+            const name = opt.value;
+            const unitPrice = Number(opt.dataset.price || 0);
+            const gstRate = Number(opt.dataset.gst || 5);
+            const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+
+            const existing = bill.find((i) => i.name === name);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                bill.push({name, unitPrice, gstRate, qty});
+            }
+            statusEl.textContent = "";
+            renderBill();
+        });
+
+        itemsEl.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-remove]");
+            if (!btn) return;
+            bill.splice(Number(btn.dataset.remove), 1);
+            renderBill();
+        });
+
+        clearBtn.addEventListener("click", () => {
+            bill.length = 0;
+            statusEl.textContent = "";
+            renderBill();
+        });
+
+        formEl.addEventListener("submit", (e) => {
+            if (!bill.length) {
+                e.preventDefault();
+                statusEl.textContent = document.getElementById("bill-error-msg").textContent;
+            }
+        });
+
+        renderBill();
+    })();
+</script>

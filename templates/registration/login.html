@@ -1,0 +1,42 @@
+{% extends 'site_base.html' %}
+{% load static %}
+{% block title %}Log in | Ashlar Build{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">{% endblock %}
+{% block body %}
+<div class="login">
+    <div class="login__frame">
+
+        <div class="login__media">
+            <video class="login__video" autoplay muted loop playsinline>
+                <source src="{% static 'video/login.mp4' %}" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="login__panel">
+            <form class="login__form" method="post" novalidate>
+                {% csrf_token %}
+                <p class="login__brand">Coffee</p>
+                <p class="login__hint">Log in with the account the owner created for you</p>
+                <div class="login__line"></div>
+                <h1 class="login__title">Log in</h1>
+
+                <input class="login__input" type="text" name="username" placeholder="Username"
+                       value="{{ form.username.value|default:'' }}" autocomplete="username" autofocus required>
+                <input class="login__input" type="password" name="password" placeholder="Password"
+                       autocomplete="current-password" required>
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <button class="m-btn-2 login__btn" type="submit"><span class="m-btn-2__label">Log in</span></button>
+
+                {% if form.errors %}
+                <p class="login__error" role="alert">No account matches this username and password. Please check them
+                    and try again.</p>
+                {% endif %}
+                <p class="login__help">Forgot your password? Ask the owner.</p>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

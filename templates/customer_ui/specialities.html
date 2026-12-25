@@ -1,0 +1,32 @@
+{% extends 'customer_ui/base.html' %}
+{% load static %}
+{% block content %}
+<main id="main" class="page">
+    <section id="services" class="l-grid" data-8b-section="services" aria-labelledby="services-title">
+        <div class="services__head">
+            <h2 id="services-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="92%">Our Specialities</h2>
+            <span class="chapter m-text-8"><span class="chapter__num">02</span><span class="chapter__label">( Specialities )</span></span>
+        </div>
+        <div class="services__frame" data-8b-items data-8b-fixed="5">
+            <img src="{% static 'img/Cappuccino.jpg' %}" width="1600" height="1067"
+                 alt="A white kitchen with flat cabinets, a stone worktop and steel appliances" loading="lazy">
+            <img src="{% static 'img/Latte.jpg' %}" width="1600" height="2000"
+                 alt="A narrow bathroom with plaster-pink walls, a ribbed door and black fittings" loading="lazy">
+            <img src="{% static 'img/Cold_Coffee.jpg' %}" width="1600" height="1067"
+                 alt="An attic bedroom under a sloping ceiling with a skylight" loading="lazy">
+            <img src="{% static 'img/Americano.jpg' %}" width="1600" height="1272"
+                 alt="A white rear extension with wide glass doors on to a paved yard" loading="lazy">
+            <img src="{% static 'img/Mocha.jpg' %}" width="1600" height="2133"
+                 alt="A restored curved staircase with a dark green wall and a tall window" loading="lazy">
+        </div>
+        <ul class="services__list" data-8b-items>
+            {% for m in specials %}
+            <li class="svc">
+                <h3 class="m-text-7">{{ m.name }}</h3>
+                <p class="m-text">{{ m.description }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+{% endblock %}

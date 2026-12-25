@@ -1,0 +1,67 @@
+/* Calendar and textarea only. The rest comes from bills.css, staff.css and menu.css. */
+.cbm-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid var(--color-4);
+    border-radius: 4px;
+    font: inherit;
+}
+
+.chef-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.chef-cal {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.chef-cal > * {
+    padding: 8px 0;
+    border-radius: 4px;
+}
+
+.chef-holiday {
+    background: var(--color-2);
+    color: var(--color-1);
+}
+
+.chef-present {
+    background: #2e8b57;
+    color: #fff;
+}
+
+.chef-leave {
+    background: #f5c518;
+    color: #222;
+}
+
+.chef-absent {
+    background: #c0392b;
+    color: #fff;
+}
+
+.chef-request {
+    border: 2px dashed #c99700;
+}
+
+.chef-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.chef-key i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 5px;
+    border-radius: 3px;
+}

@@ -1,0 +1,215 @@
+{% extends 'customer_ui/base.html' %}
+{% load static %}
+{% block content %}
+<main id="main">
+    <section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
+        <div class="opening__room">
+            <img src="{% static 'img/opening.jpg' %}" width="1600" height="1067" alt="Inside Hello Cafe"
+                 fetchpriority="high">
+        </div>
+        <div class="opening__first">
+            <div class="opening__ground" aria-hidden="true"></div>
+            <div class="opening__copy">
+                <h1 id="opening-title" class="m-text-2 opening__title">
+                    <span class="opening__line">------------</span>
+                    <span class="opening__line">Coffee</span>
+                    <span class="opening__line">best in taste.</span>
+                    <span class="opening__line">------------</span>
+                </h1>
+                <div>
+                    <p class="m-text-5 opening__lead">
+                        <span class="chapter m-text-8"><span class="chapter__label">( Hello Cafe )</span></span>
+                        Coffee, Cakes, Sandwitch across Gandhi Colony since 2008.
+                    </p>
+                    <div class="opening__actions">
+                        <a class="m-btn" href="{% url 'customer_billing' %}"><span class="m-btn__label">Order Now</span></a>
+                        <a class="m-link" href="{% url 'customer_menu' %}">See Menu</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wall" aria-hidden="true" data-8b-box="opening-wall@section">
+                <div class="wall__joints"></div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block wall__block--loose px-s"><i></i></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block wall__block--loose px-s"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span></div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block wall__block--loose px-s"><i></i></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block wall__block--loose px-s"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block wall__block--loose px-s"><i></i></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block wall__block--loose px-s"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span></div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block wall__block--loose px-s"><i></i></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block wall__block--loose px-s"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span
+                        class="wall__block"></span></div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-l"><i></i></span><span class="wall__block px-l"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-l"><i></i></span><span
+                        class="wall__block px-l"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-l"><i></i></span><span class="wall__block px-l"><i></i></span><span
+                        class="wall__block px-l"><i></i></span><span class="wall__block px-l"><i></i></span><span
+                        class="wall__block px-l"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-l"><i></i></span><span
+                        class="wall__block px-l"><i></i></span><span class="wall__block px-l"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-l"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-k"><i></i></span><span
+                        class="wall__block px-k"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-h"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-m"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span></div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-m"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block px-b"><i></i></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-m"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block px-b"><i></i></span>
+                </div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block px-h"><i></i></span><span class="wall__block px-m"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span></div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block"></span><span
+                        class="wall__block"></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block px-b"><i></i></span><span class="wall__block px-b"><i></i></span><span
+                        class="wall__block"></span><span class="wall__block"></span><span class="wall__block"></span>
+                </div>
+                <div class="wall__course"><span class="wall__block px-r"><i></i></span><span
+                        class="wall__block px-r"><i></i></span><span class="wall__block px-r"><i></i></span><span
+                        class="wall__block px-r"><i></i></span><span class="wall__block px-r"><i></i></span><span
+                        class="wall__block px-r"><i></i></span><span class="wall__block px-r"><i></i></span><span
+                        class="wall__block px-r"><i></i></span><span class="wall__block px-r"><i></i></span><span
+                        class="wall__block px-r"><i></i></span><span class="wall__block px-r"><i></i></span><span
+                        class="wall__block px-r"><i></i></span><span class="wall__block px-r"><i></i></span><span
+                        class="wall__block px-r"><i></i></span><span class="wall__block px-r"><i></i></span></div>
+                <div class="wall__course"><span class="wall__block"></span><span class="wall__block px-q"><i></i></span><span
+                        class="wall__block px-q"><i></i></span><span class="wall__block px-q"><i></i></span><span
+                        class="wall__block px-q"><i></i></span><span class="wall__block px-q"><i></i></span><span
+                        class="wall__block px-q"><i></i></span><span class="wall__block px-q"><i></i></span><span
+                        class="wall__block px-q"><i></i></span><span class="wall__block px-q"><i></i></span><span
+                        class="wall__block px-q"><i></i></span><span class="wall__block px-q"><i></i></span><span
+                        class="wall__block px-q"><i></i></span><span class="wall__block px-q"><i></i></span><span
+                        class="wall__block"></span></div>
+                <div class="wall__scan"><span class="wall__level"></span></div>
+            </div>
+        </div>
+
+        <div class="opening__second">
+            <div class="opening__panel">
+                <h2 class="m-text-3 opening__statement">Small-batch roasters, one cup at a time.</h2>
+                <p class="m-text">
+                    <span class="chapter m-text-8"><span class="chapter__num">01</span><span class="chapter__label">( Home )</span></span>
+                    We are a neighborhood coffee house with our own roasters, bakers and baristas behind the bar. The
+                    person who dials in the morning roast greets you by name and pours your cup.
+                </p>
+                <ul class="opening__facts m-text-8">
+                    <li>Single-origin beans roasted fresh in-house every Tuesday</li>
+                    <li>Sourdough pastries baked warm before the doors open at seven</li>
+                    <li>Steeping slow on the corner since 2008</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</main>
+{% endblock %}

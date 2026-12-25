@@ -1,0 +1,49 @@
+<!--templates/owner_ui/menu.html-->
+{% extends 'owner_ui/base.html' %}
+{% load static %}
+{% block content %}
+{{ data|json_script:"cafe-data" }}
+<script src="{% static 'js/cafe-api.js' %}"></script>
+<script src="{% static 'js/menu.js' %}" defer></script>
+<main id="main" style="padding-top: 6rem">
+    <section id="work" class="mnu" aria-labelledby="work-title">
+        <div class="mnu__head">
+            <h2 id="work-title" class="m-text-3">Menu</h2>
+            <span class="chapter m-text-8"><span class="chapter__num">03</span><span
+                    class="chapter__label">( Menu )</span></span>
+        </div>
+
+        <button type="button" id="mnu-add" class="cbm-btn cbm-add">+ Add item</button>
+
+        <div class="cbm__scroll">
+            <table class="cbm__table">
+                <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Item name</th>
+                    <th>Chefs</th>
+                    <th>Price (with GST)</th>
+                    <th>Items left</th>
+                    <th>Orders today</th>
+                    <th>Orders this month</th>
+                    <th>Profit per item</th>
+                    <th>Raw materials</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="mnu-rows"></tbody>
+            </table>
+        </div>
+
+        <div id="mnu-pop" class="cbm-pop" popover aria-labelledby="mnu-title">
+            <div class="cbm-pop__head">
+                <h3 id="mnu-title"></h3>
+                <button type="button" class="cbm-pop__close" popovertarget="mnu-pop"
+                        popovertargetaction="hide" aria-label="Close">×
+                </button>
+            </div>
+            <div id="mnu-body"></div>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'customer_ui/base.html' %}
+{% load static %}
+{% block content %}
+<main id="main" class="page">
+    <section id="rate" class="rate" aria-labelledby="rate-title">
+        <style>
+            .rate {
+                padding: 4rem 1.25rem;
+                max-width: 42rem;
+                margin: 0 auto;
+            }
+
+            .rate__card {
+                border: 1px solid currentColor;
+                padding: 1.25rem;
+                margin-top: 1.5rem;
+                display: grid;
+                gap: 1rem;
+            }
+        </style>
+        <h2 id="rate-title" class="m-text-3">Rate your order</h2>
+        <p class="m-text" role="status">{% for message in messages %}{% if message.extra_tags == 'rate' %}{{ message }}{% endif %}{% endfor %}</p>
+
+        {% for bill in to_rate %}
+        <form class="rate__card" method="post" action="">
+            {% csrf_token %}
+            <input type="hidden" name="bill" value="{{ bill.pk }}">
+            <p class="m-text">{{ bill.bill_no }} · {% for i in bill.items.all %}{{ i.name }} × {{ i.qty }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+            {% if bill.waiter %}
+            <label class="m-field">
+                <span class="m-field__label">Waiter: {{ bill.waiter.first_name|default:bill.waiter.username }}</span>
+                <select class="m-field__input" name="waiter_rating" required>
+                    <option value="">Choose 1 to 10</option>
+                    {% for n in scores %}
+                    <option value="{{ n }}">{{ n }} ★</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="m-field">
+                <span class="m-field__label">About the service (optional)</span>
+                <input class="m-field__input" name="waiter_review" maxlength="300">
+            </label>
+            {% endif %}
+            {% if bill.chef %}
+            <label class="m-field">
+                <span class="m-field__label">Chef: {{ bill.chef.first_name|default:bill.chef.username }}</span>
+                <select class="m-field__input" name="chef_rating" required>
+                    <option value="">Choose 1 to 10</option>
+                    {% for n in scores %}
+                    <option value="{{ n }}">{{ n }} ★</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="m-field">
+                <span class="m-field__label">About the food (optional)</span>
+                <input class="m-field__input" name="chef_review" maxlength="300">
+            </label>
+            {% endif %}
+            <button class="m-btn" type="submit"><span class="m-btn__label">Send rating</span></button>
+        </form>
+        {% empty %}
+        <p class="m-text">Nothing to rate right now. Place an order first.</p>
+        {% endfor %}
+    </section>
+</main>
+{% if new_bill %}
+<script>sessionStorage.removeItem("cafe-bill-{{ user.pk }}");</script>{% endif %}
+{{ new_bill|json_script:"new-bill" }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="{% static 'js/bill-pdf.js' %}" defer></script>
+{% endblock %}

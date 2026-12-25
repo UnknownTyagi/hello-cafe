@@ -1,0 +1,46 @@
+<!--templates/owner_ui/staff.html-->
+{% extends 'owner_ui/base.html' %}
+{% load static %}
+{% block content %}
+{{ data|json_script:"cafe-data" }}
+<script src="{% static 'js/cafe-api.js' %}"></script>
+<script src="{% static 'js/staff.js' %}" defer></script>
+<main id="main">
+    <section id="staff" class="stf stf-page" aria-labelledby="stf-title">
+        <div class="stf__head">
+            <div>
+                <h2 id="stf-title" class="m-text-3">Staff</h2>
+                <span class="chapter m-text-8"><span class="chapter__num">01</span><span class="chapter__label">( Staff )</span></span>
+            </div>
+            <ul class="stf__stats" id="stf-stats"></ul>
+        </div>
+
+        <div class="cbm__scroll stf__scroll">
+            <table class="cbm__table">
+                <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Staff</th>
+                    <th>Today</th>
+                    <th>Attendance</th>
+                    <th>Salary</th>
+                    <th>Orders</th>
+                    <th>Rating</th>
+                </tr>
+                </thead>
+                <tbody id="stf-rows"></tbody>
+            </table>
+        </div>
+
+        <div id="stf-pop" class="cbm-pop" popover aria-labelledby="stf-pop-title">
+            <div class="cbm-pop__head">
+                <h3 id="stf-pop-title"></h3>
+                <button type="button" class="cbm-pop__close" popovertarget="stf-pop"
+                        popovertargetaction="hide" aria-label="Close">×
+                </button>
+            </div>
+            <div id="stf-pop-body"></div>
+        </div>
+    </section>
+</main>
+{% endblock %}

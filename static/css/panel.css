@@ -1,0 +1,25 @@
+/* Small extras: staff top bar + logout button. Uses the colours from site.css */
+.staff-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 16px var(--space-1); background: var(--color-2); color: var(--color-1); font-family: var(--font-1); }
+.staff-bar__role { text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
+.staff-bar__role::before { content: ""; display: inline-block; width: 10px; height: 10px;
+  background: var(--color-7); margin-right: 10px; }
+.staff-bar__user { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.staff-main { padding: var(--space-1); min-height: 70vh; font-family: var(--font-1); }
+.logout-form { display: inline; margin: 0; }
+
+.logout-btn {
+  border: 0;
+  padding-top: 0;
+  padding-inline: 0;
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.logout-btn:not(.m-link) {
+  text-decoration: underline;
+}

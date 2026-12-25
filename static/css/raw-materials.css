@@ -1,0 +1,9 @@
+/* Table and popup come from bills.css, heading from menu.css. This replaces the old big-word styles. */
+#promise.raw {
+    display: block;
+    min-height: 0;
+    height: auto;
+    padding: 80px var(--space-1);
+    background: var(--color-1);
+    color: var(--color-2);
+}

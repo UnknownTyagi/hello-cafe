@@ -1,0 +1,46 @@
+<!--templates/owner_ui/raw_materials.html-->
+{% extends 'owner_ui/base.html' %}
+{% load static %}
+{% block content %}
+{{ data|json_script:"cafe-data" }}
+<script src="{% static 'js/cafe-api.js' %}"></script>
+<script src="{% static 'js/raw-materials.js' %}" defer></script>
+<main id="main" style="padding-top: 6rem">
+    <section id="promise" class="raw" aria-labelledby="promise-title">
+        <div class="mnu__head">
+            <h2 id="promise-title" class="m-text-3">Raw materials</h2>
+            <span class="chapter m-text-8"><span class="chapter__num">04</span><span class="chapter__label">( Raw materials )</span></span>
+        </div>
+
+        <button type="button" id="raw-add" class="cbm-btn cbm-add">+ Add material</button>
+
+        <div class="cbm__scroll">
+            <table class="cbm__table">
+                <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Material</th>
+                    <th>Price per unit (with GST)</th>
+                    <th>Remaining / capacity</th>
+                    <th>Storage</th>
+                    <th>Used in</th>
+                    <th>Analysis</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="raw-rows"></tbody>
+            </table>
+        </div>
+
+        <div id="raw-pop" class="cbm-pop" popover aria-labelledby="raw-title">
+            <div class="cbm-pop__head">
+                <h3 id="raw-title"></h3>
+                <button type="button" class="cbm-pop__close" popovertarget="raw-pop"
+                        popovertargetaction="hide" aria-label="Close">×
+                </button>
+            </div>
+            <div id="raw-body"></div>
+        </div>
+    </section>
+</main>
+{% endblock %}

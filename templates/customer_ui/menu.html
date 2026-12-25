@@ -1,0 +1,97 @@
+{% extends 'customer_ui/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    /* no extra space between the menu and the footer */
+    #work {
+        min-height: 0 !important;
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+    }
+
+    #work .work__stage {
+        position: static !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+    }
+
+    #footer {
+        padding-top: 32px !important;
+    }
+</style>
+<main id="main" class="page">
+    <section id="work" data-8b-section="work" aria-labelledby="work-title">
+        <div class="work__stage">
+            <div class="work__head l-grid">
+                <h2 id="work-title" class="m-text-3">Menu</h2>
+            </div>
+            <span class="chapter m-text-8"><span class="chapter__num">03</span><span
+                    class="chapter__label">( Menu )</span></span>
+            <ul class="work__sheet" data-8b-items data-8b-fixed="12">
+                {% for m in menu %}
+                <li class="work__item">
+                    <figure>
+                        <div class="work__photo"><img
+                                src="{% if m.image %}{{ m.image.url }}{% else %}{% static m.photo_name %}{% endif %}"
+                                width="1600" height="2400" alt="{{ m.name }}" loading="lazy"></div>
+                        <figcaption class="m-text-4">{{ m.name }}</figcaption>
+                    </figure>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+    <script>
+        (() => {
+            const PER_PAGE = 12;
+            const list = document.querySelector('#work .work__sheet');
+            const all = [...list.children];
+            if (all.length <= PER_PAGE) return;              // 12 or fewer: no pager needed
+
+            const pages = Math.ceil(all.length / PER_PAGE);
+            let current = 1;
+
+            const pager = document.createElement('nav');
+            pager.className = 'work__pager';
+            pager.setAttribute('aria-label', 'Menu pages');
+            list.after(pager);
+
+            function draw() {
+                // put the right 12 photos on screen
+                list.replaceChildren(...all.slice((current - 1) * PER_PAGE, current * PER_PAGE));
+
+                // build the page buttons
+                let html = `<button type="button" class="m-btn-2 work__pg" data-page="${current - 1}" ${current === 1 ? 'disabled' : ''}><span class="m-btn-2__label">Prev</span></button>`;
+                for (let p = 1; p <= pages; p++) {
+                    html += `<button type="button" class="work__num" data-page="${p}" ${p === current ? 'aria-current="page"' : ''}>${p}</button>`;
+                }
+                html += `<button type="button" class="m-btn-2 work__pg" data-page="${current + 1}" ${current === pages ? 'disabled' : ''}><span class="m-btn-2__label">Next</span></button>`;
+                pager.innerHTML = html;
+            }
+
+            function go(page) {
+                if (page < 1 || page > pages || page === current) return;
+                list.classList.add('is-swapping');             // fade out
+                setTimeout(() => {
+                    current = page;
+                    draw();
+                    list.classList.remove('is-swapping');        // fade in
+                    if (matchMedia('(max-width: 800px)').matches) {
+                        document.getElementById('work').scrollIntoView({behavior: 'smooth'});
+                    }
+                }, 220);
+            }
+
+            pager.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-page]');
+                if (btn && !btn.disabled) go(Number(btn.dataset.page));
+            });
+
+            draw();
+        })();
+    </script>
+    <div hidden>{% include "customer_ui/_billing.html" %}</div>
+</main>
+<script src="{% static 'js/menu-pick.js' %}" defer></script>
+<script src="{% static 'js/quick-order.js' %}" defer></script>
+{% endblock %}

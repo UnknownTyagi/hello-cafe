@@ -1,0 +1,47 @@
+{% extends 'chef_ui/base.html' %}
+{% load static %}
+{% block content %}
+{{ data|json_script:"cafe-data" }}
+<script src="{% static 'js/cafe-api.js' %}"></script>
+<link rel="stylesheet" href="{% static 'css/bills.css' %}">
+<link rel="stylesheet" href="{% static 'css/staff.css' %}">
+<link rel="stylesheet" href="{% static 'css/menu.css' %}">
+<link rel="stylesheet" href="{% static 'css/chef.css' %}">
+<main id="main">
+    <section id="staff" class="stf stf-page" aria-labelledby="chef-title">
+        <div class="mnu__head">
+            <h2 id="chef-title" class="m-text-3">Home</h2>
+            <span class="chapter m-text-8"><span class="chapter__num">01</span><span class="chapter__label">( Employees )</span></span>
+        </div>
+
+        <div class="cbm__scroll">
+            <table class="cbm__table">
+                <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Name</th>
+                    <th>Today</th>
+                    <th>Monthly attendance</th>
+                    <th>Salary</th>
+                    <th>Avg rating</th>
+                    <th>Holidays</th>
+                    <th>Leave</th>
+                </tr>
+                </thead>
+                <tbody id="chef-rows"></tbody>
+            </table>
+        </div>
+
+        <div id="chef-pop" class="cbm-pop" popover aria-labelledby="chef-pop-title">
+            <div class="cbm-pop__head">
+                <h3 id="chef-pop-title"></h3>
+                <button type="button" class="cbm-pop__close" popovertarget="chef-pop"
+                        popovertargetaction="hide" aria-label="Close">×
+                </button>
+            </div>
+            <div id="chef-pop-body"></div>
+        </div>
+    </section>
+</main>
+<script src="{% static 'js/chef.js' %}" defer></script>
+{% endblock %}

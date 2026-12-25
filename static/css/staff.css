@@ -1,0 +1,455 @@
+/* Only stf classes, so the customer page is not affected */
+#opening .opening__panel.stf {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    gap: 16px;
+    padding: clamp(16px, 2.5vw, 28px);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px #0005;
+}
+
+.stf__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.stf__title {
+    margin: 4px 0 0;
+}
+
+.stf__stats {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stf__stats li {
+    min-width: 68px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #8881;
+    font-size: 12px;
+}
+
+.stf__stats b {
+    display: block;
+    font-size: 22px;
+}
+
+.stf__scroll {
+    max-height: calc(100svh - 270px);
+    overflow: auto;
+}
+
+.stf__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.stf__table th {
+    position: sticky;
+    top: 0;
+    background: var(--color-1);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    opacity: 1;
+}
+
+.stf__table th, .stf__table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #8883;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.stf__table tbody tr:hover {
+    background: #8881;
+}
+
+.stf__table small {
+    display: block;
+    font-size: 12px;
+    opacity: .75;
+}
+
+.stf-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-2);
+    color: #fff;
+    font-weight: 700;
+}
+
+.stf-tag {
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.stf-tag--present {
+    background: #dcf3e4;
+    color: #17603a;
+}
+
+.stf-tag--leave {
+    background: #fdf0c8;
+    color: #7a5600;
+}
+
+.stf-tag--absent {
+    background: #fbe0dd;
+    color: #9c2a1f;
+}
+
+.stf__table .stf-ok {
+    color: #17803f;
+}
+
+.stf__table .stf-due {
+    color: #c0392b;
+}
+
+.stf-att, .stf-score {
+    border: 1px solid #8885;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 6px 10px;
+}
+
+.stf-att {
+    display: grid;
+    gap: 5px;
+    width: 118px;
+    text-align: left;
+}
+
+.stf-att:hover, .stf-score:hover, .stf-att:focus-visible, .stf-score:focus-visible {
+    border-color: var(--color-2);
+    background: var(--color-3);
+}
+
+.stf-score small {
+    display: inline !important;
+}
+
+.stf-bar {
+    display: block;
+    height: 6px;
+    border-radius: 99px;
+    background: #8883;
+    overflow: hidden;
+}
+
+.stf-bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-2);
+}
+
+.stf-pop {
+    width: min(380px, calc(100vw - 32px));
+    max-height: 88vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 24px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--color-1);
+    color: var(--color-2);
+    box-shadow: 0 30px 80px #0006;
+}
+
+.stf-pop::backdrop {
+    background: #0009;
+    backdrop-filter: blur(4px);
+}
+
+.stf-pop__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stf-pop__head h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.stf-pop__close {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-3);
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.stf-donut {
+    display: grid;
+    place-items: center;
+    width: 200px;
+    aspect-ratio: 1;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: conic-gradient(#3f8f63 0 var(--a), #e3a92b var(--a) var(--b), #cf5545 var(--b) 100%);
+}
+
+.stf-donut span {
+    display: grid;
+    place-content: center;
+    width: 138px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-1);
+    text-align: center;
+    font-size: 13px;
+}
+
+.stf-donut b {
+    font-size: 34px;
+}
+
+.stf-legend, .stf-ratings {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stf-legend li {
+    display: grid;
+    grid-template-columns: 12px 1fr auto 40px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--color-3);
+}
+
+.stf-legend small {
+    text-align: right;
+    opacity: .65;
+}
+
+.stf-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+}
+
+.stf-dot--present {
+    background: #3f8f63;
+}
+
+.stf-dot--leave {
+    background: #e3a92b;
+}
+
+.stf-dot--absent {
+    background: #cf5545;
+}
+
+.stf-avg {
+    margin: 0 0 14px;
+}
+
+.stf-avg b {
+    font-size: 32px;
+}
+
+.stf-ratings li {
+    display: grid;
+    grid-template-columns: 22px 1fr 32px;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 14px;
+}
+
+.stf-ratings b {
+    text-align: right;
+}
+
+@media (max-width: 800px) {
+    .stf__scroll {
+        max-height: 62svh;
+    }
+
+    .stf__table thead {
+        display: none;
+    }
+
+    .stf__table, .stf__table tbody, .stf__table tr {
+        display: block;
+    }
+
+    .stf__table tr {
+        margin-bottom: 10px;
+        border: 1px solid #8884;
+        border-radius: 12px;
+    }
+
+    .stf__table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stf__table td.stf-person {
+        justify-content: flex-start;
+    }
+
+    .stf__table td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        opacity: .65;
+    }
+
+    .stf__table td.stf-person::before {
+        display: none;
+    }
+}
+
+/* forms, profile and actions */
+.stf-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.stf-form label {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.stf-form input, .stf-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid var(--color-4);
+    border-radius: 4px;
+    background: var(--color-1);
+    color: inherit;
+    font: inherit;
+}
+
+.stf-form button, .stf-actions button, .stf-add {
+    padding: 8px 14px;
+    border: 1px solid var(--color-2);
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.stf-form [type="submit"] {
+    background: var(--color-2);
+    color: var(--color-1);
+}
+
+.stf-add {
+    justify-self: start;
+    margin-bottom: 8px;
+}
+
+.stf-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.cbm-item {
+    display: grid;
+    grid-template-columns: 1fr 80px 60px auto;
+    gap: 6px;
+    align-items: end;
+    margin-bottom: 8px;
+}
+
+.stf-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.stf-profile b {
+    text-decoration: underline;
+}
+
+img.stf-avatar {
+    object-fit: cover;
+}
+
+.stf-avatar.stf-avatar--big {
+    width: 96px;
+    height: 96px;
+    font-size: 30px;
+}
+
+.stf-card {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+}
+
+.stf-info dt {
+    margin-top: 10px;
+    font-size: 12px;
+    opacity: .65;
+}
+
+.stf-info dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.stf-doc {
+    display: block;
+    max-width: 100%;
+    margin-bottom: 6px;
+}
+
+/* plain section, laid out like Customer Bills */
+#staff.stf-page {
+    padding: var(--space-2) var(--space-1);
+    background: var(--color-1);
+    color: var(--color-2);
+}
+
+#staff .stf__head {
+    margin-bottom: 56px;
+}
+
+#staff .stf__head h2 {
+    margin: 0 0 24px;
+}

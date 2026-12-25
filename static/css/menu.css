@@ -1,0 +1,19 @@
+/* Table, popup and buttons come from bills.css, so the theme matches. This only replaces the old black gallery styles. */
+#work.mnu {
+    display: block;
+    min-height: 0;
+    padding: 80px var(--space-1);
+    background: var(--color-1);
+    color: var(--color-2);
+}
+
+.mnu__head {
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+    margin-bottom: 56px;
+}
+
+.mnu__head h2 {
+    margin: 0;
+}

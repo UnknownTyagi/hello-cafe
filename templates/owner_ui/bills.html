@@ -1,0 +1,49 @@
+<!--templates/owner_ui/bills.html-->
+{% extends 'owner_ui/base.html' %}
+{% load static %}
+{% block content %}
+{{ data|json_script:"cafe-data" }}
+<script src="{% static 'js/cafe-api.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="{% static 'js/bills.js' %}" defer></script>
+<main id="main" style="padding-top: 6rem">
+    <section id="services" class="l-grid" data-8b-section="services" aria-labelledby="services-title">
+        <div class="services__head">
+            <h2 id="services-title" class="m-text-3">Customer Bills</h2>
+            <span class="chapter m-text-8"><span class="chapter__num">02</span><span class="chapter__label">( Customer Bills )</span></span>
+        </div>
+
+        <div class="cbm">
+            <div class="cbm__scroll">
+                <table class="cbm__table">
+                    <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Subtotal</th>
+                        <th>Total GST</th>
+                        <th>Grand total</th>
+                        <th>Waiter &amp; review</th>
+                        <th>Chef &amp; review</th>
+                        <th>Bill</th>
+                        <th>Analysis</th>
+                    </tr>
+                    </thead>
+                    <tbody id="cbm-rows"></tbody>
+                </table>
+            </div>
+
+            <div id="cbm-pop" class="cbm-pop" popover aria-labelledby="cbm-title">
+                <div class="cbm-pop__head">
+                    <h3 id="cbm-title"></h3>
+                    <button type="button" class="cbm-pop__close" popovertarget="cbm-pop"
+                            popovertargetaction="hide" aria-label="Close">×
+                    </button>
+                </div>
+                <div id="cbm-body"></div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
